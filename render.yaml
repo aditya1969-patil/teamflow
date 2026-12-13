@@ -7,7 +7,7 @@ services:
     name: teamflow-api
     runtime: node
     plan: free
-    buildCommand: npm ci && npm run build:shared && npm run build --workspace=@teamflow/api
+    buildCommand: npm ci --include=dev && npm run build:shared && npm run build --workspace=@teamflow/api
     startCommand: npm run start --workspace=@teamflow/api
     healthCheckPath: /health
     envVars:
