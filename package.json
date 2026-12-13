@@ -1,0 +1,41 @@
+{
+  "name": "teamflow",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.19",
+    "npm": ">=10"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "setup": "npm run setup:env && npm run build:shared",
+    "setup:env": "node scripts/setup-env.mjs",
+    "build:shared": "npm run build --workspace=@teamflow/shared",
+    "dev": "npm run build:shared && concurrently -n shared,api,web -c gray,blue,green \"npm run dev --workspace=@teamflow/shared\" \"npm run dev --workspace=@teamflow/api\" \"npm run dev --workspace=@teamflow/web\"",
+    "dev:api": "npm run build:shared && npm run dev --workspace=@teamflow/api",
+    "dev:web": "npm run dev --workspace=@teamflow/web",
+    "build": "npm run build:shared && npm run build --workspace=@teamflow/api && npm run build --workspace=@teamflow/web",
+    "lint": "eslint .",
+    "typecheck": "npm run build:shared && npm run typecheck --workspaces --if-present",
+    "test": "npm run build:shared && npm run test --workspace=@teamflow/api && npm run test --workspace=@teamflow/web",
+    "seed": "npm run build:shared && npm run seed --workspace=@teamflow/api",
+    "check:env": "node scripts/check-env.mjs"
+  },
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0"
+  },
+  "type": "module",
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "mongodb-memory-server@12.0.0": true
+  }
+}
